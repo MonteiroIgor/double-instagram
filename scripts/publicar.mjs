@@ -21,7 +21,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { legendaCompleta } from "./templates.mjs";
+import { legendaCompleta, arquivoStory } from "./templates.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const TZ = "America/Sao_Paulo";
@@ -90,7 +90,7 @@ if (so !== "feed" && !alvoId) {
   const st = sts.stories.find((s) => s.data === alvoData);
   if (!st) console.log(`Story: nenhum story programado para ${alvoData}.`);
   else if (log.some((l) => l.story === st.data)) console.log(`Story de ${st.data} já publicado.`);
-  else tarefas.push({ tipo: "story", story: st, arquivo: `stories/${st.data}_story-${String(st.ref).padStart(2, "0")}.jpg`, chave: { story: st.data } });
+  else tarefas.push({ tipo: "story", story: st, arquivo: `stories/${arquivoStory(st)}`, chave: { story: st.data } });
 }
 
 if (!tarefas.length) { console.log("Nada a publicar."); process.exit(0); }

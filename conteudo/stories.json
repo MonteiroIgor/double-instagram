@@ -1,6 +1,6 @@
 {
   "horario": "12:00 America/Sao_Paulo (todo dia)",
-  "como_funciona": "Cada story usa a arte do post 'ref' do calendário em formato vertical 1080x1920. Gere as imagens com: node scripts/stories.mjs",
+  "como_funciona": "Story com 'titulo' usa o modelo de texto (kicker, titulo, sub, cta, fundo). Story com 'ref' usa a arte do post do calendário. Gere as imagens com: node scripts/stories.mjs <datas>",
   "stories": [
     {"data": "2026-11-10", "ref": 2, "selo": "Reel novo no feed"},
     {"data": "2026-11-11", "ref": 1, "selo": "Dica Double"},
@@ -31,6 +31,240 @@
     {"data": "2026-12-06", "ref": 28, "selo": "Dica Double"},
     {"data": "2026-12-07", "ref": 29, "selo": "Dica Double"},
     {"data": "2026-12-08", "ref": 13, "selo": "Hoje no feed"},
-    {"data": "2026-12-09", "ref": 30, "selo": "Dica Double"}
+    {"data": "2026-12-09", "ref": 30, "selo": "Dica Double"},
+    {
+      "data": "2026-12-16",
+      "fundo": "branco",
+      "kicker": "Pergunta rápida",
+      "titulo": "Você ainda copia dados de uma *planilha* pra outra?",
+      "sub": "Isso dá pra fazer *sozinho*. Sério.",
+      "cta": "Responde esta story"
+    },
+    {
+      "data": "2026-12-17",
+      "fundo": "gelo",
+      "kicker": "Hoje no feed",
+      "titulo": "Seu negócio roda em *vários apps* que não se falam?",
+      "sub": "Dá pra juntar tudo *num lugar só*.",
+      "cta": "Vê o post de hoje"
+    },
+    {
+      "data": "2026-12-18",
+      "fundo": "branco",
+      "kicker": "Sem tecniquês",
+      "titulo": "Não sabe o que pedir pra *TI*?",
+      "sub": "Tudo bem. Conta o que te atrapalha que *a gente traduz*.",
+      "cta": "Chama no direct"
+    },
+    {
+      "data": "2026-12-19",
+      "fundo": "gelo",
+      "titulo": "Cliente mandou mensagem *às 23h*.\nQuem respondeu?",
+      "sub": "Um *atendente digital* pode responder por você.",
+      "cta": "Chama no direct"
+    },
+    {
+      "data": "2026-12-20",
+      "fundo": "branco",
+      "kicker": "Sem tecniquês",
+      "titulo": "Se uma tarefa se *repete* toda semana, ela pode ser *automática*.",
+      "sub": "Qual é a sua?",
+      "cta": "Responde esta story"
+    },
+    {
+      "data": "2026-12-21",
+      "fundo": "gelo",
+      "titulo": "Seu *site* passa confiança?",
+      "sub": "Ele é o seu cartão de visita *24h por dia*.",
+      "cta": "Chama no direct"
+    },
+    {
+      "data": "2026-12-22",
+      "fundo": "branco",
+      "kicker": "Hoje no feed",
+      "titulo": "Quanto do seu dia vai em *copiar e colar*?",
+      "sub": "No post de hoje: como *recuperar esse tempo*.",
+      "cta": "Vê o post de hoje"
+    },
+    {
+      "data": "2026-12-23",
+      "fundo": "gelo",
+      "kicker": "Fim de ano",
+      "titulo": "Em 2027:\nmenos *planilha*,\nmais *tempo*.",
+      "sub": "Bora planejar isso *juntos*?",
+      "cta": "Chama no direct"
+    },
+    {
+      "data": "2026-12-24",
+      "fundo": "branco",
+      "kicker": "Feliz Natal",
+      "titulo": "Obrigado por estar com a gente em *2026*.",
+      "sub": "Um Natal leve pra você\ne sua equipe 💙"
+    },
+    {
+      "data": "2026-12-25",
+      "fundo": "gelo",
+      "titulo": "Você não precisa *entender de tecnologia*.",
+      "sub": "Só precisa contar o que está *difícil* no dia a dia.",
+      "cta": "Chama no direct"
+    },
+    {
+      "data": "2026-12-26",
+      "fundo": "branco",
+      "titulo": "Seu sistema *trava* bem na hora da venda?",
+      "sub": "Testar antes evita *esse susto*.",
+      "cta": "Chama no direct"
+    },
+    {
+      "data": "2026-12-27",
+      "fundo": "gelo",
+      "kicker": "Pergunta rápida",
+      "titulo": "Qual tarefa você *mais odeia* fazer no trabalho?",
+      "sub": "Talvez ela *nem precise existir*.",
+      "cta": "Responde esta story"
+    },
+    {
+      "data": "2026-12-28",
+      "fundo": "branco",
+      "titulo": "Tem uma ideia de *app* parada na gaveta?",
+      "sub": "A gente ajuda a *tirar do papel*.",
+      "cta": "Chama no direct"
+    },
+    {
+      "data": "2026-12-29",
+      "fundo": "gelo",
+      "kicker": "Hoje no feed",
+      "titulo": "Cliente que encontra *erro* não volta.",
+      "sub": "No feed: por que qualidade *não é luxo*.",
+      "cta": "Vê o post de hoje"
+    },
+    {
+      "data": "2026-12-30",
+      "fundo": "branco",
+      "kicker": "Fim de ano",
+      "titulo": "O que você quer *parar de fazer na mão* em 2027?",
+      "sub": "A gente te diz se *dá pra automatizar*.",
+      "cta": "Responde esta story"
+    },
+    {
+      "data": "2026-12-31",
+      "fundo": "gelo",
+      "kicker": "Hoje no feed",
+      "titulo": "TI pode ser *gasto*.\nOu pode fazer você *crescer*.",
+      "sub": "Feliz *2027*! ✨",
+      "cta": "Vê o post de hoje"
+    },
+    {
+      "data": "2027-01-01",
+      "fundo": "branco",
+      "kicker": "Feliz 2027",
+      "titulo": "Ano novo,\n*processo novo*.",
+      "sub": "Que tal começar o ano *sem retrabalho*?",
+      "cta": "Chama no direct"
+    },
+    {
+      "data": "2027-01-02",
+      "fundo": "gelo",
+      "titulo": "Seu Instagram leva o cliente *pra onde*?",
+      "sub": "Uma página com *a sua cara* faz diferença.",
+      "cta": "Chama no direct"
+    },
+    {
+      "data": "2027-01-03",
+      "fundo": "branco",
+      "kicker": "Sem tecniquês",
+      "titulo": "*Automação* é o computador fazendo o chato por você.",
+      "sub": "Simples assim.",
+      "cta": "Chama no direct"
+    },
+    {
+      "data": "2027-01-04",
+      "fundo": "gelo",
+      "titulo": "Sua equipe pergunta *a mesma coisa* toda hora?",
+      "sub": "Um *assistente digital* pode responder por você.",
+      "cta": "Chama no direct"
+    },
+    {
+      "data": "2027-01-05",
+      "fundo": "branco",
+      "kicker": "Hoje no feed",
+      "titulo": "O cliente decide em *segundos* se confia em você.",
+      "sub": "Sua presença online *ajuda ou atrapalha*?",
+      "cta": "Vê o post de hoje"
+    },
+    {
+      "data": "2027-01-06",
+      "fundo": "gelo",
+      "titulo": "Você *sabe* que algo está errado, mas não sabe *o quê*?",
+      "sub": "Descobrir isso *junto com você* é o nosso trabalho.",
+      "cta": "Chama no direct"
+    },
+    {
+      "data": "2027-01-07",
+      "fundo": "branco",
+      "kicker": "Hoje no feed",
+      "titulo": "Rotina *manual* cansa.\nRotina *automática* trabalha por você.",
+      "cta": "Vê o post de hoje"
+    },
+    {
+      "data": "2027-01-08",
+      "fundo": "gelo",
+      "kicker": "Pergunta rápida",
+      "titulo": "Se você tirasse *uma semana de folga*, a empresa parava?",
+      "sub": "Processo bom *não depende* de você o tempo todo.",
+      "cta": "Responde esta story"
+    },
+    {
+      "data": "2027-01-09",
+      "fundo": "branco",
+      "titulo": "Pedido no *WhatsApp*,\ncontrole no *caderno*?",
+      "sub": "Dá pra organizar *sem complicar*.",
+      "cta": "Chama no direct"
+    },
+    {
+      "data": "2027-01-10",
+      "fundo": "gelo",
+      "kicker": "Sem tecniquês",
+      "titulo": "*Sistema sob medida* é feito pro seu jeito de trabalhar.",
+      "sub": "E não o contrário.",
+      "cta": "Chama no direct"
+    },
+    {
+      "data": "2027-01-11",
+      "fundo": "branco",
+      "titulo": "Aquela planilha que *só uma pessoa* entende?",
+      "sub": "Isso é um risco. *E tem solução.*",
+      "cta": "Chama no direct"
+    },
+    {
+      "data": "2027-01-12",
+      "fundo": "gelo",
+      "kicker": "Hoje no feed",
+      "titulo": "Como nasce um *software sob medida*?",
+      "sub": "Passo a passo, *sem tecniquês*.",
+      "cta": "Vê o post de hoje"
+    },
+    {
+      "data": "2027-01-13",
+      "fundo": "branco",
+      "titulo": "Não sabe *por onde começar*?",
+      "sub": "Começa por uma *conversa*.",
+      "cta": "Chama no direct"
+    },
+    {
+      "data": "2027-01-14",
+      "fundo": "gelo",
+      "kicker": "Hoje no feed",
+      "titulo": "E se você vendesse a mesma coisa *todo mês*?",
+      "sub": "No feed: o poder da *receita recorrente*.",
+      "cta": "Vê o post de hoje"
+    },
+    {
+      "data": "2027-01-15",
+      "fundo": "branco",
+      "titulo": "Tem tarefa no seu dia que um *robô* faria melhor?",
+      "sub": "Responde que a gente *te conta como*.",
+      "cta": "Responde esta story"
+    }
   ]
 }

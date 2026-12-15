@@ -1,11 +1,12 @@
 // Gera as imagens dos stories (1080x1920) a partir de conteudo/stories.json.
-// Cada story usa a arte de feed do post "ref" (saida/jpg) sobre o fundo da marca, com um selo no topo.
+// Story com "titulo": modelo de texto próprio (renderStory). Story com "ref": usa a arte de feed do post sobre o fundo da marca, com um selo no topo.
 // Uso: node scripts/stories.mjs                 -> todos
 //      node scripts/stories.mjs 2026-11-10      -> só essas datas
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { renderStory, arquivoStory } from "./templates.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "saida");
@@ -40,13 +41,16 @@ body{background:linear-gradient(180deg,#EEF6FC 0%,#E1EFFA 100%);font-family:'Int
 <div class="rodape">Mais no perfil <b>@ddoublesoftware</b></div>
 </body></html>`;
 
+const logo = pathToFileURL(join(ROOT, "assets/logo.png")).href;
 for (const s of lista) {
-  const id2 = String(s.ref).padStart(2, "0");
-  const arte = jpgs.find((f) => f.includes(`_${id2}-`));
-  if (!arte) throw new Error(`Arte do post ${s.ref} não encontrada em saida/jpg.`);
-  const nome = `${s.data}_story-${id2}`;
+  const nome = arquivoStory(s).replace(/\.jpg$/, "");
   const htmlPath = join(OUT, "html", `${nome}.html`), pngPath = join(OUT, "html", `${nome}.png`), jpgPath = join(OUT, "stories", `${nome}.jpg`);
-  writeFileSync(htmlPath, html(pathToFileURL(join(OUT, "jpg", arte)).href, s.selo || "Dica Double"));
+  if (s.titulo) writeFileSync(htmlPath, renderStory(s, logo));
+  else {
+    const arte = jpgs.find((f) => f.includes(`_${String(s.ref).padStart(2, "0")}-`));
+    if (!arte) throw new Error(`Arte do post ${s.ref} não encontrada em saida/jpg.`);
+    writeFileSync(htmlPath, html(pathToFileURL(join(OUT, "jpg", arte)).href, s.selo || "Dica Double"));
+  }
   execFileSync(CHROME, [
     "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
     "--window-size=1080,1920", "--virtual-time-budget=6000", `--screenshot=${pngPath}`, pathToFileURL(htmlPath).href,

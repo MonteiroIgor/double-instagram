@@ -155,3 +155,46 @@ export function legendaCompleta(p) {
   const tags = [...HASHTAGS_BASE, ...servico.hashtags].join(" ");
   return `${p.legenda.trim()}\n\n${tags}`;
 }
+
+// ---------- Stories de texto (1080x1920): pergunta grande, uma linha de apoio e um botão ----------
+// Story com "ref" reaproveita a arte do feed (formato antigo); com "titulo" usa este modelo.
+export const arquivoStory = (s) =>
+  s.ref ? `${s.data}_story-${String(s.ref).padStart(2, "0")}.jpg` : `${s.data}_story.jpg`;
+
+export function renderStory(s, logoSrc) {
+  const len = (s.titulo || "").replace(/[*\n]/g, "").length;
+  const tam = len <= 34 ? 118 : len <= 52 ? 104 : len <= 70 ? 92 : 82;
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Sora:wght@700;800&display=block" rel="stylesheet">
+<style>
+:root{--navy:#1E3A5F;--sky:#2F8FC9;--ice:#EEF6FC;--ice-2:#E1EFFA;--text:#3E4C5E}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:'Inter',sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+.st{position:relative;width:1080px;height:1920px;padding:270px 96px 300px;display:flex;flex-direction:column;overflow:hidden}
+.st.branco{background:#fff}
+.st.gelo{background:linear-gradient(170deg,#F7FBFE 0%,var(--ice) 50%,var(--ice-2) 100%)}
+.deco{position:absolute;pointer-events:none}
+.deco.a{right:-300px;top:-200px;width:720px;opacity:.8}
+.deco.b{left:-380px;bottom:-300px;width:760px;opacity:.65}
+.dots{position:absolute;right:96px;bottom:460px;width:176px;height:132px;
+  background-image:radial-gradient(#9FD0F0 2.6px,transparent 3px);background-size:26px 26px;opacity:.55}
+header img{height:120px;margin-left:-8px;mix-blend-mode:multiply}
+main{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center}
+.kicker{align-self:flex-start;font:700 30px/1 'Inter';letter-spacing:.12em;text-transform:uppercase;color:var(--sky);
+  background:rgba(47,143,201,.10);border:2px solid rgba(47,143,201,.28);padding:18px 30px;border-radius:100px;margin-bottom:56px}
+h1{font:800 ${tam}px/1.08 'Sora';letter-spacing:-.03em;color:var(--navy)}
+h1 em{font-style:normal;color:var(--sky)}
+.sub{margin-top:56px;font:500 46px/1.35 'Inter';color:var(--text);max-width:860px}
+.sub em{font-style:normal;font-weight:700;color:var(--navy)}
+.cta{position:relative;align-self:flex-start;display:flex;align-items:center;gap:20px;font:700 40px/1 'Inter';color:#fff;
+  background:var(--navy);padding:34px 48px;border-radius:100px;box-shadow:0 20px 44px rgba(30,58,95,.22)}
+.cta svg{width:42px;height:42px}
+</style></head><body>
+<div class="st ${s.fundo || "branco"}">
+  ${hex("a", "#D9EAF7", "#BFDDF2")}${hex("b", "#E3EFF9", "#D3E7F6")}<div class="dots"></div>
+  <header><img src="${logoSrc}" alt="Double"></header>
+  <main>${s.kicker ? `<span class="kicker">${esc(s.kicker)}</span>` : ""}<h1>${rich(s.titulo)}</h1>${s.sub ? `<p class="sub">${rich(s.sub)}</p>` : ""}</main>
+  ${s.cta ? `<div class="cta">${esc(s.cta)}${arrow}</div>` : ""}
+</div></body></html>`;
+}
